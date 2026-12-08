@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>동영상 · Coastal Engineer’s Desk</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.player{max-width:960px;margin-top:26px}
+.ratio{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:2px solid var(--ink)}
+.ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.alt{margin:14px 0 0;color:var(--muted);font-size:.9rem}
+.alt a{color:var(--muted)}
+.alt a:hover{color:var(--accent)}
+#err{display:none;margin-top:26px;border:1px solid var(--accent);border-left-width:4px;padding:10px 14px;background:#fff4ee}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="frame">
+<main class="page">
+  <a class="back" href="08-library.html">← Library</a>
+  <h1 id="title">동영상</h1>
+  <p class="en">Video</p>
+  <div class="player" id="player">
+    <div class="ratio"><iframe id="frame" title="동영상 재생" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="alt">재생이 안 되면 <a id="yt" href="#" target="_blank" rel="noopener noreferrer">YouTube에서 직접 보기</a></p>
+  </div>
+  <p id="err">영상 주소가 올바르지 않습니다. Library 페이지에서 다시 선택하세요.</p>
+</main>
+</div></div>
+<script>
+/* 사용법: 08-video.html?v=영상ID&title=표시할 제목  (영상 ID는 유튜브 주소의 v= 뒤 11글자) */
+const q = new URLSearchParams(location.search);
+const id = q.get("v") || "";
+if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
+  document.getElementById("frame").src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1&playsinline=1";
+  document.getElementById("yt").href = "https://www.youtube.com/watch?v=" + id;
+  const t = q.get("title");
+  if (t) { document.getElementById("title").textContent = t; document.title = t + " · Coastal Engineer’s Desk"; }
+} else {
+  document.getElementById("player").style.display = "none";
+  document.getElementById("err").style.display = "block";
+}
+</script>
+</body>
+</html>
