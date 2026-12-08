@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>쉼터 · Coastal Engineer’s Desk</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.game{max-width:520px;margin-top:26px}
+.rule{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row label{width:100%;font-size:.9rem;color:var(--muted)}
+#g{width:7.2em;padding:8px 10px;font-size:2rem;letter-spacing:.35em;text-align:center;border:2px solid var(--ink);background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--ink);background:var(--panel);color:var(--ink);padding:11px 18px;font:inherit;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--panel)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+#msg{min-height:1.6em;margin:16px 0 4px;font-weight:600}
+#msg.win{color:#1a7f37}#msg.lose{color:var(--accent)}
+.stat{display:flex;gap:22px;color:var(--muted);font-size:.9rem;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+th{background:#e3ebf0;font-weight:600;font-size:.9rem}
+td.res{font-weight:700}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="frame">
+<main class="page">
+  <a class="back" href="index.html">← Coastal Engineer’s Desk</a>
+  <h1>쉼터</h1>
+  <p class="en">Lounge · 숫자야구</p>
+  <section class="game">
+    <p class="rule">컴퓨터가 정한 서로 다른 숫자 3개를 10번 안에 맞혀 보세요. 숫자와 자리가 모두 맞으면 스트라이크(S), 숫자만 맞고 자리가 다르면 볼(B)입니다. 하나도 없으면 아웃입니다.</p>
+    <form id="f" class="row" autocomplete="off">
+      <label for="g">세 자리 숫자 (중복 없이)</label>
+      <input id="g" inputmode="numeric" maxlength="3" />
+      <button class="btn main" type="submit">확인</button>
+      <button class="btn" type="button" id="again">새 게임</button>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div class="stat"><span>남은 기회 <b id="left">10</b></span><span>최고 기록 <b id="best">-</b></span></div>
+    <table><thead><tr><th>회차</th><th>입력</th><th>결과</th></tr></thead><tbody id="log"></tbody></table>
+  </section>
+</main>
+<script>
+const MAX = 10, $ = id => document.getElementById(id);
+let secret, tries, over;
+function msg(t, c) { const m = $("msg"); m.textContent = t; m.className = c || ""; }
+function best() { try { return parseInt(localStorage.getItem("baseball-best")) || 0; } catch (e) { return 0; } }
+function showBest() { const b = best(); $("best").textContent = b ? b + "회" : "-"; }
+function start() {
+  const d = [0,1,2,3,4,5,6,7,8,9];
+  for (let i = 9; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+  secret = d.slice(0, 3).join(""); tries = 0; over = false;
+  $("log").innerHTML = ""; $("left").textContent = MAX; $("g").value = ""; $("g").disabled = false;
+  msg("세 자리 숫자를 입력하세요."); showBest(); $("g").focus();
+}
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  if (over) return;
+  const g = $("g").value.trim();
+  if (!/^[0-9]{3}$/.test(g)) { msg("숫자 3개를 입력하세요.", "lose"); return; }
+  if (new Set(g).size < 3) { msg("서로 다른 숫자 3개여야 합니다.", "lose"); return; }
+  let s = 0, b = 0;
+  for (let i = 0; i < 3; i++) { if (g[i] === secret[i]) s++; else if (secret.includes(g[i])) b++; }
+  tries++;
+  const r = (s === 0 && b === 0) ? "아웃" : s + "S " + b + "B";
+  $("log").insertAdjacentHTML("afterbegin", "<tr><td>" + tries + "</td><td>" + g + "</td><td class=\"res\">" + r + "</td></tr>");
+  $("left").textContent = MAX - tries; $("g").value = "";
+  if (s === 3) {
+    over = true; $("g").disabled = true; msg(tries + "번 만에 맞혔습니다. 정답은 " + secret + "입니다.", "win");
+    try { const o = best(); if (!o || tries < o) localStorage.setItem("baseball-best", tries); } catch (e) {}
+    showBest();
+  } else if (tries >= MAX) {
+    over = true; $("g").disabled = true; msg("기회를 모두 썼습니다. 정답은 " + secret + "였습니다.", "lose");
+  } else { msg(""); $("g").focus(); }
+});
+$("again").addEventListener("click", start);
+start();
+</script>
+</div></div>
+</body>
+</html>
