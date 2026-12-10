@@ -6,7 +6,7 @@
 <title>쉼터 · Coastal Engineer’s Desk</title>
 <link rel="stylesheet" href="style.css" />
 <style>
-.game{max-width:520px;margin-top:26px}
+.game{max-width:620px;margin-top:22px}
 .rule{color:var(--muted);margin:0 0 20px;font-size:.95rem}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row label{width:100%;font-size:.9rem;color:var(--muted)}
@@ -21,6 +21,19 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{border:1px solid var(--line);padding:6px 12px;text-align:center}
 th{background:#e3ebf0;font-weight:600;font-size:.9rem}
 td.res{font-weight:700}
+.tabs{display:flex;gap:0;margin-top:26px;border-bottom:2px solid var(--ink);max-width:620px}
+.tab{border:1px solid var(--ink);border-bottom:0;background:var(--panel);color:var(--muted);padding:10px 18px;font:inherit;cursor:pointer;margin-right:-1px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+.tab:hover:not([aria-selected="true"]){color:var(--accent)}
+.game[hidden]{display:none}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:620px}
+.mc{aspect-ratio:1/1;border:1px solid var(--ink);background:var(--ink);color:var(--panel);font:inherit;font-size:.92rem;line-height:1.3;padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;word-break:keep-all}
+.mc:hover:not(.open){background:#1f3d57}
+.mc.open{background:#fff;color:var(--ink)}
+.mc.term{font-weight:700;font-size:1.05rem}
+.mc.done{background:#e6f2ea;border-color:#1a7f37;color:#1a7f37;cursor:default}
+.mc.bad{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+@media (max-width:520px){.mc{font-size:.78rem}.mc.term{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -28,8 +41,12 @@ td.res{font-weight:700}
 <main class="page">
   <a class="back" href="index.html">← Coastal Engineer’s Desk</a>
   <h1>쉼터</h1>
-  <p class="en">Lounge · 숫자야구</p>
-  <section class="game">
+  <p class="en">Lounge · 숫자야구 · 용어 짝맞추기</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-controls="game1" aria-selected="true">숫자야구</button>
+    <button class="tab" role="tab" id="t2" aria-controls="game2" aria-selected="false">용어 짝맞추기</button>
+  </div>
+  <section class="game" id="game1" role="tabpanel" aria-labelledby="t1">
     <p class="rule">컴퓨터가 정한 서로 다른 숫자 3개를 10번 안에 맞혀 보세요. 숫자와 자리가 모두 맞으면 스트라이크(S), 숫자만 맞고 자리가 다르면 볼(B)입니다. 하나도 없으면 아웃입니다.</p>
     <form id="f" class="row" autocomplete="off">
       <label for="g">세 자리 숫자 (중복 없이)</label>
@@ -40,6 +57,13 @@ td.res{font-weight:700}
     <p id="msg" role="status" aria-live="polite"></p>
     <div class="stat"><span>남은 기회 <b id="left">10</b></span><span>최고 기록 <b id="best">-</b></span></div>
     <table><thead><tr><th>회차</th><th>입력</th><th>결과</th></tr></thead><tbody id="log"></tbody></table>
+  </section>
+  <section class="game" id="game2" role="tabpanel" aria-labelledby="t2" hidden>
+    <p class="rule">카드를 두 장씩 뒤집어 해안공학 용어와 그 설명을 짝지어 보세요. 8쌍을 모두 맞히면 끝납니다. 시도 횟수가 적을수록 좋은 기록입니다.</p>
+    <div class="row"><button class="btn" type="button" id="m-again">새 게임</button></div>
+    <p id="m-msg" role="status" aria-live="polite"></p>
+    <div class="stat"><span>시도 <b id="m-tries">0</b></span><span>맞힌 짝 <b id="m-pairs">0</b>/8</span><span>시간 <b id="m-time">0</b>초</span><span>최고 기록 <b id="m-best">-</b></span></div>
+    <div class="board" id="board"></div>
   </section>
 </main>
 <script>
@@ -77,6 +101,81 @@ $("f").addEventListener("submit", e => {
 });
 $("again").addEventListener("click", start);
 start();
+</script>
+<script>
+/* 탭 전환 */
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(o => {
+    const on = o === t; o.setAttribute("aria-selected", on);
+    document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
+  });
+}));
+
+/* 용어 짝맞추기 */
+(() => {
+  const PAIRS = [
+    ["테트라포드", "네 발 달린 콘크리트 소파블록"],
+    ["이안제", "해안에서 떨어져 나란히 놓인 구조물"],
+    ["돌제", "해안선에 직각으로 뻗은 구조물"],
+    ["유의파고", "상위 1/3 파고의 평균"],
+    ["쇄파", "파도가 얕은 곳에서 부서지는 현상"],
+    ["월파", "파도가 구조물 마루를 넘는 현상"],
+    ["양빈", "모래를 인공으로 채워 넣는 일"],
+    ["이안류", "해안에서 먼바다로 빠르게 나가는 흐름"]
+  ];
+  const $ = id => document.getElementById(id), KEY = "memory-best";
+  let first, lock, tries, pairs, t0, timer;
+  const msg = (t, c) => { $("m-msg").textContent = t; $("m-msg").className = c || ""; };
+  const best = () => { try { return parseInt(localStorage.getItem(KEY)) || 0; } catch (e) { return 0; } };
+  const showBest = () => { const b = best(); $("m-best").textContent = b ? b + "회" : "-"; };
+  function start() {
+    const cards = [];
+    PAIRS.forEach(([a, b], i) => { cards.push({ id: i, text: a, term: true }, { id: i, text: b, term: false }); });
+    for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    const board = $("board"); board.innerHTML = "";
+    cards.forEach(c => {
+      const el = document.createElement("button");
+      el.type = "button"; el.className = "mc"; el.dataset.id = c.id; el.dataset.text = c.text; el.dataset.term = c.term;
+      el.setAttribute("aria-label", "뒤집힌 카드"); el.textContent = "?";
+      el.addEventListener("click", () => flip(el));
+      board.appendChild(el);
+    });
+    first = null; lock = false; tries = 0; pairs = 0; t0 = 0; clearInterval(timer);
+    $("m-tries").textContent = 0; $("m-pairs").textContent = 0; $("m-time").textContent = 0;
+    msg("카드를 눌러 뒤집으세요."); showBest();
+  }
+  function open(el) {
+    el.classList.add("open"); if (el.dataset.term === "true") el.classList.add("term");
+    el.textContent = el.dataset.text; el.setAttribute("aria-label", el.dataset.text);
+  }
+  function close(el) {
+    el.classList.remove("open", "term", "bad"); el.textContent = "?"; el.setAttribute("aria-label", "뒤집힌 카드");
+  }
+  function flip(el) {
+    if (lock || el.classList.contains("open") || el.classList.contains("done")) return;
+    if (!t0) { t0 = Date.now(); timer = setInterval(() => { $("m-time").textContent = Math.floor((Date.now() - t0) / 1000); }, 250); }
+    open(el);
+    if (!first) { first = el; return; }
+    tries++; $("m-tries").textContent = tries;
+    const a = first; first = null;
+    if (a.dataset.id === el.dataset.id) {
+      [a, el].forEach(c => { c.classList.add("done"); c.disabled = true; });
+      pairs++; $("m-pairs").textContent = pairs; msg("짝을 찾았습니다: " + PAIRS[+el.dataset.id][0], "win");
+      if (pairs === PAIRS.length) {
+        clearInterval(timer);
+        const sec = Math.floor((Date.now() - t0) / 1000);
+        msg(tries + "번 시도, " + sec + "초 만에 모두 맞혔습니다.", "win");
+        try { const o = best(); if (!o || tries < o) localStorage.setItem(KEY, tries); } catch (e) {}
+        showBest();
+      }
+    } else {
+      lock = true; a.classList.add("bad"); el.classList.add("bad"); msg("짝이 아닙니다.", "lose");
+      setTimeout(() => { close(a); close(el); lock = false; msg(""); }, 1100);
+    }
+  }
+  $("m-again").addEventListener("click", start);
+  start();
+})();
 </script>
 </div></div>
 </body>
