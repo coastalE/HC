@@ -34,6 +34,35 @@ td.res{font-weight:700}
 .mc.done{background:#e6f2ea;border-color:#1a7f37;color:#1a7f37;cursor:default}
 .mc.bad{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 @media (max-width:520px){.mc{font-size:.78rem}.mc.term{font-size:.9rem}}
+/* 바이오리듬 */
+.bio-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px}
+.bio-form label,.bio-f{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.bio-form input{height:46px;padding:0 10px;font:inherit;font-size:1rem;border:1px solid var(--ink);background:#fff;color:var(--ink);width:100%}
+.bio-saved{display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 4px 0 10px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:600}
+.bio-saved .btn{padding:6px 12px}
+.bio-nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin:12px 0 6px;max-width:620px}
+.bio-nav .btn{padding:10px 0}
+.bio-age{color:var(--muted);font-size:.9rem;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.bio-vals{display:grid;gap:8px;max-width:620px}
+.bio-v{display:grid;grid-template-columns:5.4em 1fr auto;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);background:#fff}
+.bio-v b{font-size:1.1rem}
+.bio-v small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.bio-bar{height:10px;background:#e3ebf0;position:relative;overflow:hidden}
+.bio-bar i{position:absolute;top:0;bottom:0}
+.bio-bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+.bio-num{font-size:1.8rem;font-weight:800;line-height:1;text-align:right;min-width:3.6em;font-variant-numeric:tabular-nums}
+.bio-num span{display:block;font-size:.8rem;font-weight:600;margin-top:4px;color:var(--ink)}
+.bio-crit{color:#fff;background:var(--accent);padding:1px 5px}
+.bio-chart{max-width:620px;margin-top:22px}
+.bio-chart h2,.bio-next h2{font-size:1.05rem;margin:0 0 8px}
+#bio-svg{width:100%;height:260px;display:block;border:1px solid var(--line);background:#fff;touch-action:pan-y;cursor:pointer}
+.bio-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-top:8px}
+.bio-legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.bio-next{max-width:620px;margin-top:22px}
+.bio-next ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.bio-next li{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.bio-note{max-width:620px;color:var(--muted);font-size:.85rem;margin-top:16px}
+@media (max-width:520px){.tab{padding:10px 12px;white-space:nowrap;font-size:.9rem}.bio-form{grid-template-columns:1fr}.bio-v{grid-template-columns:4.4em 1fr auto;gap:8px}.bio-num{font-size:1.45rem}}
 </style>
 </head>
 <body>
@@ -41,10 +70,11 @@ td.res{font-weight:700}
 <main class="page">
   <a class="back" href="index.html">← Coastal Engineer’s Desk</a>
   <h1>쉼터</h1>
-  <p class="en">Lounge · 숫자야구 · 용어 짝맞추기</p>
+  <p class="en">Lounge · 숫자야구 · 용어 짝맞추기 · 바이오리듬</p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t1" aria-controls="game1" aria-selected="true">숫자야구</button>
     <button class="tab" role="tab" id="t2" aria-controls="game2" aria-selected="false">용어 짝맞추기</button>
+    <button class="tab" role="tab" id="t3" aria-controls="game3" aria-selected="false">바이오리듬</button>
   </div>
   <section class="game" id="game1" role="tabpanel" aria-labelledby="t1">
     <p class="rule">컴퓨터가 정한 서로 다른 숫자 3개를 10번 안에 맞혀 보세요. 숫자와 자리가 모두 맞으면 스트라이크(S), 숫자만 맞고 자리가 다르면 볼(B)입니다. 하나도 없으면 아웃입니다.</p>
@@ -64,6 +94,27 @@ td.res{font-weight:700}
     <p id="m-msg" role="status" aria-live="polite"></p>
     <div class="stat"><span>시도 <b id="m-tries">0</b></span><span>맞힌 짝 <b id="m-pairs">0</b>/8</span><span>시간 <b id="m-time">0</b>초</span><span>최고 기록 <b id="m-best">-</b></span></div>
     <div class="board" id="board"></div>
+  </section>
+  <section class="game" id="game3" role="tabpanel" aria-labelledby="t3" hidden>
+    <p class="rule">생년월일을 넣으면 고른 날짜의 신체(23일)·감성(28일)·지성(33일) 리듬 값과 앞뒤 2주 흐름, 다가오는 위험일을 보여 줍니다.</p>
+    <div class="bio-form">
+      <div class="bio-f">생년월일
+        <span class="bio-saved" id="bio-saved" hidden><span id="bio-bshow"></span><button class="btn" type="button" id="bio-edit">변경</button></span>
+        <input type="date" id="bio-birth" value="1990-01-01" aria-label="생년월일" />
+      </div>
+      <label>확인할 날짜<input type="date" id="bio-target" /></label>
+    </div>
+    <div class="bio-nav"><button class="btn" type="button" id="bio-prev" aria-label="하루 전">‹</button><button class="btn main" type="button" id="bio-today">오늘로</button><button class="btn" type="button" id="bio-next" aria-label="하루 후">›</button></div>
+    <p class="bio-age" id="bio-age"></p>
+    <div class="bio-vals" id="bio-vals"></div>
+    <div class="bio-chart">
+      <h2>앞뒤 2주 흐름</h2>
+      <svg id="bio-svg" role="img" aria-label="바이오리듬 그래프"></svg>
+      <div class="bio-legend"><span style="--c:#c4410c">신체 23일</span><span style="--c:#1f5fbf">감성 28일</span><span style="--c:#a87800">지성 33일</span></div>
+      <p class="rule" style="margin:6px 0 0;font-size:.85rem">그래프를 누르면 그 날짜로 이동합니다. 생년월일은 이 기기에 저장됩니다.</p>
+    </div>
+    <div class="bio-next"><h2>다가오는 위험일</h2><ul id="bio-crit"></ul></div>
+    <p class="bio-note">위험일은 리듬이 0을 지나는 날입니다. 바이오리듬은 과학적 근거가 확인되지 않았으니 재미로만 참고하세요.</p>
   </section>
 </main>
 <script>
@@ -175,6 +226,87 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   }
   $("m-again").addEventListener("click", start);
   start();
+})();
+</script>
+<script>
+/* 바이오리듬 */
+(() => {
+  const R = [{k:"신체",P:23,c:"#c4410c"},{k:"감성",P:28,c:"#1f5fbf"},{k:"지성",P:33,c:"#a87800"}];
+  const $ = id => document.getElementById(id);
+  const birth = $("bio-birth"), target = $("bio-target"), svg = $("bio-svg");
+  const pad = n => String(n).padStart(2, "0");
+  const fmt = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const dnum = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5;
+  const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const val = (t, P) => Math.sin(2 * Math.PI * t / P);
+  const isCrit = (t, P) => Math.sign(val(t - .5, P)) !== Math.sign(val(t + .5, P));
+  const wd = "일월화수목금토";
+  const label = d => (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + wd[d.getDay()] + ")";
+  const showSaved = on => {
+    $("bio-saved").hidden = !on; birth.hidden = on;
+    if (on) { const [y, m, d] = birth.value.split("-"); $("bio-bshow").textContent = y + "년 " + (+m) + "월 " + (+d) + "일"; }
+  };
+  let saved = false;
+  try { const b = localStorage.getItem("bio-birth"); if (b) { birth.value = b; saved = true; } } catch (e) {}
+  showSaved(saved);
+  $("bio-edit").addEventListener("click", () => { showSaved(false); birth.focus(); try { birth.showPicker(); } catch (e) {} });
+  target.value = fmt(new Date());
+  const days = () => dnum(parse(target.value)) - dnum(parse(birth.value));
+
+  function render() {
+    if (!birth.value || !target.value) return;
+    const t = days(), T = parse(target.value);
+    $("bio-age").textContent = t >= 0 ? "태어난 지 " + t.toLocaleString() + "일째" : "생년월일 이후 날짜를 고르세요.";
+    $("bio-vals").innerHTML = R.map(r => {
+      const v = val(t, r.P), p = Math.round(v * 100), c = isCrit(t, r.P);
+      const w = Math.abs(v) * 50, left = v >= 0 ? 50 : 50 - w;
+      const st = c ? '<em class="bio-crit">위험일</em>' : (p > 0 ? "고조기" : "저조기");
+      const trend = val(t + 1, r.P) > v ? "상승 중" : "하강 중";
+      return '<div class="bio-v"><b>' + r.k + "<small>" + r.P + "일 · " + trend + '</small></b><div class="bio-bar"><i style="left:' + left + "%;width:" + w + "%;background:" + r.c + '"></i></div><div class="bio-num" style="color:' + r.c + '">' + (p > 0 ? "+" : "") + p + '%<span style="font-style:normal">' + st + "</span></div></div>";
+    }).join("");
+    const list = [];
+    for (let n = 1; n <= 40 && list.length < 6; n++) for (const r of R) if (isCrit(t + n, r.P) && list.length < 6) list.push("<li><span>" + label(addD(T, n)) + '</span><span style="color:' + r.c + ';font-weight:700">' + r.k + "</span></li>");
+    $("bio-crit").innerHTML = list.join("");
+    draw();
+  }
+
+  function draw() {
+    const W = svg.clientWidth, H = 260, L = 8, Rm = 8, Tp = 10, B = 26;
+    if (!W || !birth.value || !target.value) return;
+    const t0 = days(), T = parse(target.value), N = 14;
+    const x = d => L + (d + N) / (2 * N) * (W - L - Rm), y = v => Tp + (1 - v) / 2 * (H - Tp - B);
+    let s = '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#587084" stroke-width="1"/>';
+    s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(1) + '" y2="' + y(1) + '" stroke="#d3dde4"/><line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(-1) + '" y2="' + y(-1) + '" stroke="#d3dde4"/>';
+    for (let d = -N; d <= N; d += 7) {
+      const D = addD(T, d);
+      s += '<line x1="' + x(d) + '" x2="' + x(d) + '" y1="' + Tp + '" y2="' + (H - B) + '" stroke="#d3dde4"/><text x="' + x(d) + '" y="' + (H - 8) + '" font-size="13" fill="#587084" text-anchor="' + (d === -N ? "start" : d === N ? "end" : "middle") + '">' + (D.getMonth() + 1) + "/" + D.getDate() + "</text>";
+    }
+    s += '<text x="' + (L + 2) + '" y="' + (y(1) + 14) + '" font-size="12" fill="#587084">+100</text><text x="' + (L + 2) + '" y="' + (y(-1) - 4) + '" font-size="12" fill="#587084">−100</text>';
+    s += '<line x1="' + x(0) + '" x2="' + x(0) + '" y1="' + Tp + '" y2="' + (H - B) + '" stroke="#10263a" stroke-width="2"/>';
+    for (const r of R) {
+      let p = "";
+      for (let i = 0; i <= 200; i++) { const d = -N + i * (2 * N) / 200; p += (i ? "L" : "M") + x(d).toFixed(1) + " " + y(val(t0 + d, r.P)).toFixed(1); }
+      s += '<path d="' + p + '" fill="none" stroke="' + r.c + '" stroke-width="2.5"/>';
+      s += '<circle cx="' + x(0) + '" cy="' + y(val(t0, r.P)) + '" r="5" fill="' + r.c + '" stroke="#fff" stroke-width="2"/>';
+    }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = s;
+  }
+
+  function shift(n) { target.value = fmt(addD(parse(target.value), n)); render(); }
+  $("bio-prev").addEventListener("click", () => shift(-1));
+  $("bio-next").addEventListener("click", () => shift(1));
+  $("bio-today").addEventListener("click", () => { target.value = fmt(new Date()); render(); });
+  birth.addEventListener("change", () => { if (!birth.value) return; try { localStorage.setItem("bio-birth", birth.value); } catch (e) {} showSaved(true); render(); });
+  target.addEventListener("change", render);
+  svg.addEventListener("click", e => {
+    const r = svg.getBoundingClientRect();
+    const d = Math.round(((e.clientX - r.left - 8) / (r.width - 16)) * 28 - 14);
+    if (d) shift(d);
+  });
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(svg);
+  render();
 })();
 </script>
 </div></div>
