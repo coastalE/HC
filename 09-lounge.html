@@ -48,7 +48,8 @@ td.res{font-weight:700}
 .bio-form .bio-cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
 .bio-cal:hover span{background:var(--accent);border-color:var(--accent);color:#fff}
 .bio-cal:focus-within span{outline:3px solid var(--accent);outline-offset:-3px}
-.bio-err{color:var(--accent);font-size:.85rem;min-height:1.2em}
+.bio-err{color:var(--accent);font-size:.85rem}
+.bio-err:empty{display:none}
 .bio-nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin:12px 0 6px;max-width:620px}
 .bio-nav .btn{padding:10px 0}
 .bio-age{color:var(--muted);font-size:.9rem;margin:6px 0 12px;font-variant-numeric:tabular-nums}
@@ -79,13 +80,39 @@ td.res{font-weight:700}
 <main class="page">
   <a class="back" href="index.html">← Coastal Engineer’s Desk</a>
   <h1>쉼터</h1>
-  <p class="en">Lounge · 숫자야구 · 용어 짝맞추기 · 바이오리듬</p>
+  <p class="en">Lounge · 바이오리듬 · 숫자야구 · 용어 짝맞추기</p>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t1" aria-controls="game1" aria-selected="true">숫자야구</button>
+    <button class="tab" role="tab" id="t3" aria-controls="game3" aria-selected="true">바이오리듬</button>
+    <button class="tab" role="tab" id="t1" aria-controls="game1" aria-selected="false">숫자야구</button>
     <button class="tab" role="tab" id="t2" aria-controls="game2" aria-selected="false">용어 짝맞추기</button>
-    <button class="tab" role="tab" id="t3" aria-controls="game3" aria-selected="false">바이오리듬</button>
   </div>
-  <section class="game" id="game1" role="tabpanel" aria-labelledby="t1">
+  <section class="game" id="game3" role="tabpanel" aria-labelledby="t3">
+    <p class="rule">생년월일을 넣으면 고른 날짜의 신체(23일)·감성(28일)·지성(33일) 리듬 값과 앞뒤 2주 흐름, 다가오는 위험일을 보여 줍니다.</p>
+    <div class="bio-form">
+      <div class="bio-f">생년월일
+        <span class="bio-saved" id="bio-saved" hidden><span id="bio-bshow"></span><button class="btn" type="button" id="bio-edit">변경</button></span>
+        <span class="bio-entry" id="bio-entry">
+          <input type="text" id="bio-text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예: 1990-01-01" aria-label="생년월일 직접 입력 (예: 1990-01-01)" aria-describedby="bio-err" />
+          <span class="bio-cal"><span aria-hidden="true">달력</span><input type="date" id="bio-birth" value="2014-08-08" min="1900-01-01" aria-label="달력에서 생년월일 선택" /></span>
+          <button class="btn main" type="button" id="bio-ok">확인</button>
+        </span>
+        <span class="bio-err" id="bio-err" role="status" aria-live="polite"></span>
+      </div>
+      <label>확인할 날짜<input type="date" id="bio-target" /></label>
+    </div>
+    <div class="bio-nav"><button class="btn" type="button" id="bio-prev" aria-label="하루 전">‹</button><button class="btn main" type="button" id="bio-today">오늘로</button><button class="btn" type="button" id="bio-next" aria-label="하루 후">›</button></div>
+    <p class="bio-age" id="bio-age"></p>
+    <div class="bio-vals" id="bio-vals"></div>
+    <div class="bio-chart">
+      <h2>앞뒤 2주 흐름</h2>
+      <svg id="bio-svg" role="img" aria-label="바이오리듬 그래프"></svg>
+      <div class="bio-legend"><span style="--c:#c4410c">신체 23일</span><span style="--c:#1f5fbf">감성 28일</span><span style="--c:#a87800">지성 33일</span></div>
+      <p class="rule" style="margin:6px 0 0;font-size:.85rem">그래프를 누르면 그 날짜로 이동합니다. 생년월일은 저장되지 않아서, 페이지를 새로 열면 2014년 8월 8일로 돌아갑니다.</p>
+    </div>
+    <div class="bio-next"><h2>다가오는 위험일</h2><ul id="bio-crit"></ul></div>
+    <p class="bio-note">위험일은 리듬이 0을 지나는 날입니다. 바이오리듬은 과학적 근거가 확인되지 않았으니 재미로만 참고하세요.</p>
+  </section>
+  <section class="game" id="game1" role="tabpanel" aria-labelledby="t1" hidden>
     <p class="rule">컴퓨터가 정한 서로 다른 숫자 3개를 10번 안에 맞혀 보세요. 숫자와 자리가 모두 맞으면 스트라이크(S), 숫자만 맞고 자리가 다르면 볼(B)입니다. 하나도 없으면 아웃입니다.</p>
     <form id="f" class="row" autocomplete="off">
       <label for="g">세 자리 숫자 (중복 없이)</label>
@@ -103,32 +130,6 @@ td.res{font-weight:700}
     <p id="m-msg" role="status" aria-live="polite"></p>
     <div class="stat"><span>시도 <b id="m-tries">0</b></span><span>맞힌 짝 <b id="m-pairs">0</b>/8</span><span>시간 <b id="m-time">0</b>초</span><span>최고 기록 <b id="m-best">-</b></span></div>
     <div class="board" id="board"></div>
-  </section>
-  <section class="game" id="game3" role="tabpanel" aria-labelledby="t3" hidden>
-    <p class="rule">생년월일을 넣으면 고른 날짜의 신체(23일)·감성(28일)·지성(33일) 리듬 값과 앞뒤 2주 흐름, 다가오는 위험일을 보여 줍니다.</p>
-    <div class="bio-form">
-      <div class="bio-f">생년월일
-        <span class="bio-saved" id="bio-saved" hidden><span id="bio-bshow"></span><button class="btn" type="button" id="bio-edit">변경</button></span>
-        <span class="bio-entry" id="bio-entry">
-          <input type="text" id="bio-text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예: 1990-01-01" aria-label="생년월일 직접 입력 (예: 1990-01-01)" aria-describedby="bio-err" />
-          <span class="bio-cal"><span aria-hidden="true">달력</span><input type="date" id="bio-birth" value="1990-01-01" min="1900-01-01" aria-label="달력에서 생년월일 선택" /></span>
-          <button class="btn main" type="button" id="bio-ok">확인</button>
-        </span>
-        <span class="bio-err" id="bio-err" role="status" aria-live="polite"></span>
-      </div>
-      <label>확인할 날짜<input type="date" id="bio-target" /></label>
-    </div>
-    <div class="bio-nav"><button class="btn" type="button" id="bio-prev" aria-label="하루 전">‹</button><button class="btn main" type="button" id="bio-today">오늘로</button><button class="btn" type="button" id="bio-next" aria-label="하루 후">›</button></div>
-    <p class="bio-age" id="bio-age"></p>
-    <div class="bio-vals" id="bio-vals"></div>
-    <div class="bio-chart">
-      <h2>앞뒤 2주 흐름</h2>
-      <svg id="bio-svg" role="img" aria-label="바이오리듬 그래프"></svg>
-      <div class="bio-legend"><span style="--c:#c4410c">신체 23일</span><span style="--c:#1f5fbf">감성 28일</span><span style="--c:#a87800">지성 33일</span></div>
-      <p class="rule" style="margin:6px 0 0;font-size:.85rem">그래프를 누르면 그 날짜로 이동합니다. 생년월일은 이 기기에 저장됩니다.</p>
-    </div>
-    <div class="bio-next"><h2>다가오는 위험일</h2><ul id="bio-crit"></ul></div>
-    <p class="bio-note">위험일은 리듬이 0을 지나는 날입니다. 바이오리듬은 과학적 근거가 확인되지 않았으니 재미로만 참고하세요.</p>
   </section>
 </main>
 <script>
@@ -262,9 +263,11 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
     if (!on) text.value = birth.value;
     if (on) { const [y, m, d] = birth.value.split("-"); $("bio-bshow").textContent = y + "년 " + (+m) + "월 " + (+d) + "일"; }
   };
-  let saved = false;
-  try { const b = localStorage.getItem("bio-birth"); if (b) { birth.value = b; saved = true; } } catch (e) {}
-  showSaved(saved);
+  /* 여러 사람이 쓰므로 생년월일은 저장하지 않고 항상 기본값으로 시작 */
+  const DEFAULT_BIRTH = "2014-08-08";
+  birth.value = DEFAULT_BIRTH;
+  try { localStorage.removeItem("bio-birth"); } catch (e) {}
+  showSaved(true);
   $("bio-edit").addEventListener("click", () => { showSaved(false); text.focus(); text.select(); });
   birth.max = fmt(new Date());
   /* 직접 입력: 숫자만 쳐도 1990-01-01 꼴로 맞춰 줌 */
@@ -281,7 +284,6 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
       $("bio-err").textContent = "올바른 날짜를 입력하세요. 예: 1990-01-01"; text.focus(); return;
     }
     birth.value = fmt(D);
-    try { localStorage.setItem("bio-birth", birth.value); } catch (e) {}
     showSaved(true); render();
   }
   $("bio-ok").addEventListener("click", () => commit(text.value));
