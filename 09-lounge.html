@@ -73,6 +73,55 @@ td.res{font-weight:700}
 .bio-next li{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .bio-note{max-width:620px;color:var(--muted);font-size:.85rem;margin-top:16px}
 @media (max-width:520px){.tab{padding:10px 12px;white-space:nowrap;font-size:.9rem}.bio-form{grid-template-columns:1fr}.bio-v{grid-template-columns:4.4em 1fr auto;gap:8px}.bio-num{font-size:1.45rem}}
+/* 정보 */
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;align-items:start;max-width:none}
+.inf[hidden]{display:none}
+.inf-box{border:1px solid var(--ink);background:#fff;padding:14px 16px 16px;min-width:0}
+.inf-right{display:grid;gap:16px;min-width:0}
+.inf-box h2{font-size:1.05rem;margin:0}
+.inf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.inf-sub{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
+.inf-nav{display:flex;gap:4px}
+.inf-nav .btn{padding:5px 11px}
+.inf-cal{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.inf-cal>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:64px;padding:4px 5px;font-variant-numeric:tabular-nums;min-width:0}
+.inf-cal .w{min-height:0;text-align:center;font-size:.82rem;font-weight:600;background:#e3ebf0;padding:4px 0}
+.inf-cal .o{background:#f4f7f9;color:#a9b8c4}
+.inf-cal b{display:inline-block;min-width:1.7em;text-align:center;font-weight:600}
+.inf-cal .sun b,.inf-cal .hol b,.inf-cal .w.sun{color:#d32f2f}
+.inf-cal .sat b,.inf-cal .w.sat{color:#1f5fbf}
+.inf-cal .o b{color:inherit}
+.inf-cal .hol{background:#fdf0ee}
+.inf-cal .o.hol{background:#f4f7f9}
+.inf-cal .today b{background:var(--ink);color:#fff}
+.inf-cal small{display:block;font-size:.72rem;line-height:1.25;color:#d32f2f;word-break:keep-all;overflow:hidden;text-overflow:ellipsis}
+.inf-cal .o small{color:#c9a9a4}
+.inf-hl{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line);font-size:.9rem}
+.inf-hl li{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.inf-hl li span:last-child{color:#d32f2f;font-weight:600;text-align:right}
+.inf-hl li.none{color:var(--muted);justify-content:center}
+.inf-wx{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.inf-wx>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 2px;min-width:0}
+.inf-wx .d{font-size:.82rem;font-weight:600}
+.inf-wx .d.sun{color:#d32f2f}.inf-wx .d.sat{color:#1f5fbf}
+.inf-wx .i{font-size:1.6rem;line-height:1.3}
+.inf-wx .k{font-size:.72rem;color:var(--muted);word-break:keep-all;min-height:2.4em}
+.inf-wx .t{font-size:.88rem}.inf-wx .t .hi{color:#d32f2f;font-weight:700}.inf-wx .t .lo{color:#1f5fbf}
+.inf-wx .p{font-size:.75rem;color:#1f5fbf}
+.inf-wx .now{background:var(--accent-soft)}
+.inf-msg{color:var(--muted);font-size:.9rem;padding:14px 0;margin:0}
+.inf-st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.inf-st th,.inf-st td{border:0;border-bottom:1px solid var(--line);padding:7px 4px;text-align:right;white-space:nowrap}
+.inf-st th{background:none;font-size:.8rem;color:var(--muted);font-weight:600}
+.inf-st th:first-child,.inf-st td:first-child{text-align:left}
+.inf-st tr.g td{background:#e3ebf0;font-weight:700;font-size:.85rem;text-align:left;padding:4px 6px}
+.inf-st td.n{font-weight:600}
+.inf-st td.n small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.inf-st .up{color:#d32f2f}.inf-st .dn{color:#1f5fbf}
+.inf-st svg{width:72px;height:24px;vertical-align:middle}
+.inf-note{color:var(--muted);font-size:.78rem;margin:8px 0 0}
+@media (max-width:860px){.inf{grid-template-columns:1fr}}
+@media (max-width:520px){.inf-box{padding:12px 10px}.inf-cal>div{min-height:52px;padding:3px 2px}.inf-cal small{font-size:.62rem}.inf-wx .i{font-size:1.3rem}.inf-wx .k{display:none}.inf-wx .t{font-size:.78rem}.inf-wx .t span{display:block}.inf-wx .t .sl{display:none}.inf-st .sp{display:none}.inf-st th,.inf-st td{padding:6px 2px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -80,11 +129,12 @@ td.res{font-weight:700}
 <main class="page">
   <a class="back" href="index.html">← Coastal Engineer’s Desk</a>
   <h1>쉼터</h1>
-  <p class="en">Lounge · 바이오리듬 · 숫자야구 · 용어 짝맞추기</p>
+  <p class="en">Lounge · 바이오리듬 · 숫자야구 · 용어 짝맞추기 · 정보</p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t3" aria-controls="game3" aria-selected="true">바이오리듬</button>
     <button class="tab" role="tab" id="t1" aria-controls="game1" aria-selected="false">숫자야구</button>
     <button class="tab" role="tab" id="t2" aria-controls="game2" aria-selected="false">용어 짝맞추기</button>
+    <button class="tab" role="tab" id="t4" aria-controls="game4" aria-selected="false">정보</button>
   </div>
   <section class="game" id="game3" role="tabpanel" aria-labelledby="t3">
     <p class="rule">생년월일을 넣으면 고른 날짜의 신체(23일)·감성(28일)·지성(33일) 리듬 값과 앞뒤 2주 흐름, 다가오는 위험일을 보여 줍니다.</p>
@@ -130,6 +180,26 @@ td.res{font-weight:700}
     <p id="m-msg" role="status" aria-live="polite"></p>
     <div class="stat"><span>시도 <b id="m-tries">0</b></span><span>맞힌 짝 <b id="m-pairs">0</b>/8</span><span>시간 <b id="m-time">0</b>초</span><span>최고 기록 <b id="m-best">-</b></span></div>
     <div class="board" id="board"></div>
+  </section>
+  <section class="game inf" id="game4" role="tabpanel" aria-labelledby="t4" hidden>
+    <div class="inf-box">
+      <div class="inf-head"><h2 id="inf-ym">달력</h2><div class="inf-nav"><button class="btn" type="button" id="inf-prev" aria-label="이전 달">‹</button><button class="btn" type="button" id="inf-this">오늘</button><button class="btn" type="button" id="inf-next" aria-label="다음 달">›</button></div></div>
+      <div class="inf-cal" id="inf-cal"></div>
+      <ul class="inf-hl" id="inf-hl"></ul>
+      <p class="inf-note">공휴일은 관공서 공휴일 규정(대체공휴일 포함)으로 계산하고, 선거일 같은 임시공휴일은 Nager.Date에서 보충합니다.</p>
+    </div>
+    <div class="inf-right">
+      <div class="inf-box">
+        <div class="inf-head"><h2>주간 날씨</h2><span class="inf-sub" id="inf-loc">위치 확인 중…</span></div>
+        <div id="inf-wx"><p class="inf-msg">날씨를 불러오는 중…</p></div>
+        <p class="inf-note" id="inf-wsrc">위치는 브라우저 위치 권한으로 확인하며, 허용하지 않으면 안양시 동안구 기준입니다.</p>
+      </div>
+      <div class="inf-box">
+        <div class="inf-head"><h2>주가 지수</h2><span class="inf-sub" id="inf-sup"></span></div>
+        <div id="inf-st"><p class="inf-msg">주가를 불러오는 중…</p></div>
+        <p class="inf-note">지연 시세입니다(평일 약 30분 간격 수집, 이름 아래 시각이 기준 시각). 상승은 빨강, 하락은 파랑.</p>
+      </div>
+    </div>
   </section>
 </main>
 <script>
@@ -346,6 +416,175 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   });
   if (window.ResizeObserver) new ResizeObserver(draw).observe(svg);
   render();
+})();
+</script>
+<script>
+/* 정보: 달력(공휴일) · 주간 날씨 · 주가 지수 */
+(() => {
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const WD = "일월화수목금토";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  /* ---------- 공휴일 ---------- */
+  /* 음력 공휴일의 양력 날짜: [설날 당일, 추석 당일, 부처님오신날] */
+  const LUNAR = {
+    2024: ["02-10", "09-17", "05-15"], 2025: ["01-29", "10-06", "05-05"], 2026: ["02-17", "09-25", "05-24"],
+    2027: ["02-07", "09-15", "05-13"], 2028: ["01-27", "10-03", "05-02"], 2029: ["02-13", "09-22", "05-20"],
+    2030: ["02-03", "09-12", "05-09"], 2031: ["01-23", "10-01", "05-28"], 2032: ["02-11", "09-19", "05-16"]
+  };
+  /* 관공서의 공휴일에 관한 규정(대체공휴일 포함)으로 계산 */
+  function rules(y) {
+    const L = LUNAR[y]; if (!L) return null;
+    const D = s => { const [m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const H = {}, put = (d, n) => { const k = ymd(d); H[k] = H[k] ? H[k] + "·" + n : n; };
+    const fixed = [["01-01", "신정", 0], ["03-01", "3·1절", 1], ["05-05", "어린이날", 2], ["06-06", "현충일", 0], ["08-15", "광복절", 1], ["10-03", "개천절", 1], ["10-09", "한글날", 1], ["12-25", "성탄절", y >= 2023 ? 1 : 0]];
+    if (y >= 2026) fixed.push(["05-01", "노동절", 1], ["07-17", "제헌절", 1]);
+    const seol = D(L[0]), chu = D(L[1]), bud = D(L[2]);
+    const seolD = [-1, 0, 1].map(i => addD(seol, i)), chuD = [-1, 0, 1].map(i => addD(chu, i));
+    fixed.forEach(([s, n]) => put(D(s), n));
+    seolD.forEach(d => put(d, "설날")); chuD.forEach(d => put(d, "추석")); put(bud, "부처님오신날");
+    const base = Object.assign({}, H), subs = [];
+    const isOff = d => base[ymd(d)] || subs.includes(ymd(d)) || d.getDay() === 0;
+    const sub = from => { let d = addD(from, 1); while (isOff(d) || d.getDay() === 6) d = addD(d, 1); subs.push(ymd(d)); };
+    const many = d => base[ymd(d)].includes("·");
+    /* 설·추석: 일요일 또는 다른 공휴일과 겹치면 연휴 다음 첫 평일 */
+    [seolD, chuD].forEach(g => { if (g.some(d => d.getDay() === 0 || many(d))) sub(g[2]); });
+    /* 어린이날: 토·일·다른 공휴일과 겹치면 / 나머지 대상일: 토·일과 겹치면 */
+    const cd = D("05-05"); if (cd.getDay() % 6 === 0 || many(cd)) sub(cd);
+    fixed.filter(f => f[2] === 1 && f[0] !== "05-05").forEach(([s]) => { const d = D(s); if (d.getDay() % 6 === 0) sub(d); });
+    if (bud.getDay() % 6 === 0) sub(bud);
+    subs.forEach(k => { H[k] = H[k] ? H[k] + "·대체공휴일" : "대체공휴일"; });
+    return H;
+  }
+  const holCache = {};
+  async function holidays(y) {
+    if (holCache[y]) return holCache[y];
+    const H = rules(y) || {};
+    /* 선거일·임시공휴일 등은 Nager.Date에서 보충 (규칙 계산이 없는 해는 전부 Nager.Date) */
+    const KEY = "inf-hol-" + y;
+    let list = null;
+    try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && Date.now() - c.t < 7 * 864e5) list = c.d; } catch (e) {}
+    if (!list) {
+      try {
+        const r = await fetch("https://date.nager.at/api/v3/PublicHolidays/" + y + "/KR");
+        if (r.ok) { list = (await r.json()).map(h => [h.date, h.localName]); try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: list })); } catch (e) {} }
+      } catch (e) {}
+    }
+    const ruled = !!rules(y);
+    /* 규칙으로 계산한 해에는 선거일·임시공휴일만 더함 */
+    if (list) list.forEach(([d, n]) => { if (!H[d] && (!ruled || /선거|임시/.test(n))) H[d] = n; });
+    return (holCache[y] = H);
+  }
+
+  /* ---------- 달력 ---------- */
+  let view = new Date(); view = new Date(view.getFullYear(), view.getMonth(), 1);
+  async function drawCal() {
+    const y = view.getFullYear(), m = view.getMonth(), my = view;
+    $("inf-ym").textContent = y + "년 " + (m + 1) + "월";
+    const start = addD(view, -view.getDay()), last = new Date(y, m + 1, 0);
+    const end = addD(last, 6 - last.getDay());
+    const years = [...new Set([start.getFullYear(), end.getFullYear()])];
+    const all = Object.assign({}, ...(await Promise.all(years.map(holidays))));
+    if (my !== view) return; /* 그 사이 달이 바뀜 */
+    const today = ymd(new Date());
+    let h = [...WD].map((w, i) => '<div class="w' + (i === 0 ? " sun" : i === 6 ? " sat" : "") + '">' + w + "</div>").join("");
+    const mine = [];
+    for (let d = start; d <= end; d = addD(d, 1)) {
+      const k = ymd(d), n = all[k], out = d.getMonth() !== m;
+      const c = [out ? "o" : "", d.getDay() === 0 ? "sun" : d.getDay() === 6 ? "sat" : "", n ? "hol" : "", k === today ? "today" : ""].filter(Boolean).join(" ");
+      h += '<div class="' + c + '"' + (n ? ' title="' + esc(n) + '"' : "") + "><b>" + d.getDate() + "</b>" + (n ? "<small>" + esc(n) + "</small>" : "") + "</div>";
+      if (n && !out) mine.push("<li><span>" + (m + 1) + "월 " + d.getDate() + "일(" + WD[d.getDay()] + ")</span><span>" + esc(n) + "</span></li>");
+    }
+    $("inf-cal").innerHTML = h;
+    $("inf-hl").innerHTML = mine.length ? mine.join("") : '<li class="none">이번 달은 공휴일이 없습니다.</li>';
+  }
+  const moveM = n => { view = new Date(view.getFullYear(), view.getMonth() + n, 1); drawCal(); };
+  $("inf-prev").addEventListener("click", () => moveM(-1));
+  $("inf-next").addEventListener("click", () => moveM(1));
+  $("inf-this").addEventListener("click", () => { const t = new Date(); view = new Date(t.getFullYear(), t.getMonth(), 1); drawCal(); });
+
+  /* ---------- 주간 날씨 ---------- */
+  const HOME = { lat: 37.3925, lon: 126.9516, name: "안양시 동안구" };
+  const WX = c => c === 0 ? ["☀️", "맑음"] : c === 1 ? ["🌤️", "대체로 맑음"] : c === 2 ? ["⛅", "구름 조금"] : c === 3 ? ["☁️", "흐림"]
+    : c <= 48 ? ["🌫️", "안개"] : c <= 57 ? ["🌦️", "이슬비"] : c <= 67 ? ["🌧️", "비"] : c <= 77 ? ["🌨️", "눈"]
+    : c <= 82 ? ["🌧️", "소나기"] : c <= 86 ? ["🌨️", "소낙눈"] : ["⛈️", "뇌우"];
+  function where() {
+    return new Promise(ok => {
+      if (!navigator.geolocation) return ok(null);
+      navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lon: p.coords.longitude }), () => ok(null), { timeout: 10000, maximumAge: 30 * 60000 });
+    });
+  }
+  async function placeName(p) {
+    try {
+      const r = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + p.lat + "&longitude=" + p.lon + "&localityLanguage=ko");
+      const j = await r.json();
+      const parts = [j.city || j.principalSubdivision, j.locality].filter(Boolean);
+      return [...new Set(parts)].join(" ") || "현재 위치";
+    } catch (e) { return "현재 위치"; }
+  }
+  async function loadWx() {
+    let p = await where(), note = "";
+    if (p) p.name = await placeName(p);
+    else { p = HOME; note = " (위치 확인 안 됨)"; }
+    $("inf-loc").textContent = p.name + note;
+    try {
+      const u = "https://api.open-meteo.com/v1/forecast?latitude=" + p.lat.toFixed(4) + "&longitude=" + p.lon.toFixed(4) + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&current=temperature_2m&timezone=auto&forecast_days=7";
+      const j = await (await fetch(u)).json(), d = j.daily;
+      if (!d) throw 0;
+      $("inf-wx").innerHTML = '<div class="inf-wx">' + d.time.map((t, i) => {
+        const D = new Date(t + "T00:00"), w = WX(d.weather_code[i]), dw = D.getDay();
+        const pp = d.precipitation_probability_max[i];
+        return '<div' + (i === 0 ? ' class="now"' : "") + ' title="' + w[1] + '"><div class="d' + (dw === 0 ? " sun" : dw === 6 ? " sat" : "") + '">' + (i === 0 ? "오늘" : WD[dw]) + "<br>" + (D.getMonth() + 1) + "/" + D.getDate() + '</div><div class="i" aria-hidden="true">' + w[0] + '</div><div class="k">' + w[1] + '</div><div class="t"><span class="hi">' + Math.round(d.temperature_2m_max[i]) + '°</span><span class="sl"> / </span><span class="lo">' + Math.round(d.temperature_2m_min[i]) + '°</span></div><div class="p">' + (pp == null ? "" : "💧" + pp + "%") + "</div></div>";
+      }).join("") + "</div>";
+      if (j.current) $("inf-loc").textContent = p.name + note + " · 지금 " + Math.round(j.current.temperature_2m) + "°";
+    } catch (e) { $("inf-wx").innerHTML = '<p class="inf-msg">날씨를 불러오지 못했습니다. 잠시 후 다시 열어 보세요.</p>'; wxAt = 0; }
+  }
+
+  /* ---------- 주가 지수 ---------- */
+  const STOCKS = "https://raw.githubusercontent.com/coastalE/HC/data/stocks.json";
+  const kst = t => new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(t * 1000));
+  const num = (v, dp) => v.toLocaleString("ko-KR", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  function spark(a, cls) {
+    if (!a || a.length < 2) return "";
+    const lo = Math.min(...a), hi = Math.max(...a), r = hi - lo || 1;
+    const pts = a.map((v, i) => (i / (a.length - 1) * 70 + 1).toFixed(1) + "," + (22 - (v - lo) / r * 20).toFixed(1)).join(" ");
+    return '<svg viewBox="0 0 72 24" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + (cls === "up" ? "#d32f2f" : cls === "dn" ? "#1f5fbf" : "#587084") + '" stroke-width="1.5"/></svg>';
+  }
+  async function loadSt() {
+    try {
+      const r = await fetch(STOCKS + "?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      const G = { kr: "한국", us: "미국", fx: "환율" };
+      let h = '<table class="inf-st"><thead><tr><th>지수</th><th>현재</th><th>전일 대비</th><th>등락률</th><th class="sp">1개월</th></tr></thead><tbody>', g = "";
+      j.items.forEach(it => {
+        if (it.grp !== g) { g = it.grp; h += '<tr class="g"><td colspan="5">' + G[g] + "</td></tr>"; }
+        if (it.error || it.price == null) { h += '<tr><td class="n">' + esc(it.name) + '</td><td colspan="4" style="text-align:center;color:var(--muted)">받지 못함</td></tr>'; return; }
+        const ch = it.price - it.prev, pc = it.prev ? ch / it.prev * 100 : 0, cls = ch > 0 ? "up" : ch < 0 ? "dn" : "";
+        const sign = ch > 0 ? "▲" : ch < 0 ? "▼" : "";
+        h += '<tr><td class="n">' + esc(it.name) + "<small>" + kst(it.time) + '</small></td><td>' + num(it.price, 2) + '</td><td class="' + cls + '">' + sign + num(Math.abs(ch), 2) + '</td><td class="' + cls + '">' + (ch > 0 ? "+" : ch < 0 ? "−" : "") + num(Math.abs(pc), 2) + "%</td><td class=\"sp\">" + spark(it.closes, cls) + "</td></tr>";
+      });
+      $("inf-st").innerHTML = h + "</tbody></table>";
+      $("inf-sup").textContent = "수집 " + kst(j.updated);
+    } catch (e) {
+      $("inf-st").innerHTML = '<p class="inf-msg">' + (String(e.message) === "404" ? "주가 데이터가 아직 준비되지 않았습니다. 첫 수집 후 표시됩니다." : "주가를 불러오지 못했습니다. 잠시 후 다시 열어 보세요.") + "</p>";
+      stAt = 0;
+    }
+  }
+
+  /* 정보 탭을 처음 열 때 불러오고, 10분 지나 다시 열면 새로 고침 */
+  let wxAt = 0, stAt = 0, calDone = false;
+  function open() {
+    if (!calDone) { calDone = true; drawCal(); }
+    const now = Date.now();
+    if (now - wxAt > 6e5) { wxAt = now; loadWx(); }
+    if (now - stAt > 6e5) { stAt = now; loadSt(); }
+  }
+  $("t4").addEventListener("click", open);
+  if (!$("game4").hidden) open();
 })();
 </script>
 </div></div>
