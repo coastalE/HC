@@ -36,11 +36,19 @@ td.res{font-weight:700}
 @media (max-width:520px){.mc{font-size:.78rem}.mc.term{font-size:.9rem}}
 /* 바이오리듬 */
 .bio-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px}
-.bio-form label,.bio-f{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.bio-form label,.bio-f{display:grid;align-content:start;gap:4px;font-size:.9rem;color:var(--muted)}
 .bio-form input{height:46px;padding:0 10px;font:inherit;font-size:1rem;border:1px solid var(--ink);background:#fff;color:var(--ink);width:100%}
 .bio-saved{display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 4px 0 10px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:600}
 .bio-saved .btn{padding:6px 12px}
-.bio-saved[hidden],#bio-birth[hidden]{display:none}
+.bio-saved[hidden],.bio-entry[hidden]{display:none}
+.bio-entry{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+.bio-entry .btn{padding:0 14px;height:46px}
+.bio-cal{position:relative;display:block}
+.bio-cal span{display:flex;align-items:center;height:46px;padding:0 14px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);pointer-events:none}
+.bio-form .bio-cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.bio-cal:hover span{background:var(--accent);border-color:var(--accent);color:#fff}
+.bio-cal:focus-within span{outline:3px solid var(--accent);outline-offset:-3px}
+.bio-err{color:var(--accent);font-size:.85rem;min-height:1.2em}
 .bio-nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin:12px 0 6px;max-width:620px}
 .bio-nav .btn{padding:10px 0}
 .bio-age{color:var(--muted);font-size:.9rem;margin:6px 0 12px;font-variant-numeric:tabular-nums}
@@ -101,7 +109,12 @@ td.res{font-weight:700}
     <div class="bio-form">
       <div class="bio-f">생년월일
         <span class="bio-saved" id="bio-saved" hidden><span id="bio-bshow"></span><button class="btn" type="button" id="bio-edit">변경</button></span>
-        <input type="date" id="bio-birth" value="1990-01-01" aria-label="생년월일" />
+        <span class="bio-entry" id="bio-entry">
+          <input type="text" id="bio-text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예: 1990-01-01" aria-label="생년월일 직접 입력 (예: 1990-01-01)" aria-describedby="bio-err" />
+          <span class="bio-cal"><span aria-hidden="true">달력</span><input type="date" id="bio-birth" value="1990-01-01" min="1900-01-01" aria-label="달력에서 생년월일 선택" /></span>
+          <button class="btn main" type="button" id="bio-ok">확인</button>
+        </span>
+        <span class="bio-err" id="bio-err" role="status" aria-live="polite"></span>
       </div>
       <label>확인할 날짜<input type="date" id="bio-target" /></label>
     </div>
@@ -234,7 +247,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
 (() => {
   const R = [{k:"신체",P:23,c:"#c4410c"},{k:"감성",P:28,c:"#1f5fbf"},{k:"지성",P:33,c:"#a87800"}];
   const $ = id => document.getElementById(id);
-  const birth = $("bio-birth"), target = $("bio-target"), svg = $("bio-svg");
+  const birth = $("bio-birth"), text = $("bio-text"), target = $("bio-target"), svg = $("bio-svg");
   const pad = n => String(n).padStart(2, "0");
   const fmt = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -245,13 +258,36 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   const wd = "일월화수목금토";
   const label = d => (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + wd[d.getDay()] + ")";
   const showSaved = on => {
-    $("bio-saved").hidden = !on; birth.hidden = on;
+    $("bio-saved").hidden = !on; $("bio-entry").hidden = on; $("bio-err").textContent = "";
+    if (!on) text.value = birth.value;
     if (on) { const [y, m, d] = birth.value.split("-"); $("bio-bshow").textContent = y + "년 " + (+m) + "월 " + (+d) + "일"; }
   };
   let saved = false;
   try { const b = localStorage.getItem("bio-birth"); if (b) { birth.value = b; saved = true; } } catch (e) {}
   showSaved(saved);
-  $("bio-edit").addEventListener("click", () => { showSaved(false); birth.focus(); try { birth.showPicker(); } catch (e) {} });
+  $("bio-edit").addEventListener("click", () => { showSaved(false); text.focus(); text.select(); });
+  birth.max = fmt(new Date());
+  /* 직접 입력: 숫자만 쳐도 1990-01-01 꼴로 맞춰 줌 */
+  text.addEventListener("input", e => {
+    if (e.inputType && e.inputType.startsWith("delete")) return;
+    const d = text.value.replace(/\D/g, "").slice(0, 8);
+    text.value = d.length > 6 ? d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6) : d.length > 4 ? d.slice(0, 4) + "-" + d.slice(4) : d;
+  });
+  function commit(v, quiet) {
+    const m = /^(\d{4})[-./ ]?(\d{1,2})[-./ ]?(\d{1,2})$/.exec(v.trim());
+    const D = m && new Date(+m[1], m[2] - 1, +m[3]);
+    if (!m || D.getMonth() !== m[2] - 1 || D.getDate() !== +m[3] || +m[1] < 1900 || D > new Date()) {
+      if (quiet) return;
+      $("bio-err").textContent = "올바른 날짜를 입력하세요. 예: 1990-01-01"; text.focus(); return;
+    }
+    birth.value = fmt(D);
+    try { localStorage.setItem("bio-birth", birth.value); } catch (e) {}
+    showSaved(true); render();
+  }
+  $("bio-ok").addEventListener("click", () => commit(text.value));
+  text.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); commit(text.value); } });
+  /* 달력: 버튼을 누르면 날짜 선택 창이 열림 */
+  birth.addEventListener("click", () => { try { birth.showPicker(); } catch (e) {} });
   target.value = fmt(new Date());
   const days = () => dnum(parse(target.value)) - dnum(parse(birth.value));
 
@@ -299,7 +335,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   $("bio-prev").addEventListener("click", () => shift(-1));
   $("bio-next").addEventListener("click", () => shift(1));
   $("bio-today").addEventListener("click", () => { target.value = fmt(new Date()); render(); });
-  birth.addEventListener("change", () => { if (!birth.value) return; try { localStorage.setItem("bio-birth", birth.value); } catch (e) {} showSaved(true); render(); });
+  birth.addEventListener("change", () => { if (birth.value) { text.value = birth.value; commit(birth.value, true); } });
   target.addEventListener("change", render);
   svg.addEventListener("click", e => {
     const r = svg.getBoundingClientRect();
