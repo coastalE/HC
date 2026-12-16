@@ -21,8 +21,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{border:1px solid var(--line);padding:6px 12px;text-align:center}
 th{background:#e3ebf0;font-weight:600;font-size:.9rem}
 td.res{font-weight:700}
-.tabs{display:flex;gap:0;margin-top:26px;border-bottom:2px solid var(--ink);max-width:620px}
-.tab{border:1px solid var(--ink);border-bottom:0;background:var(--panel);color:var(--muted);padding:10px 18px;font:inherit;cursor:pointer;margin-right:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;padding-top:1px;border-bottom:2px solid var(--ink);max-width:620px}
+.tab{border:1px solid var(--ink);border-bottom:0;background:var(--panel);color:var(--muted);padding:10px 18px;font:inherit;cursor:pointer;margin:-1px -1px 0 0}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--panel)}
 .tab:hover:not([aria-selected="true"]){color:var(--accent)}
 .game[hidden]{display:none}
@@ -34,6 +34,23 @@ td.res{font-weight:700}
 .mc.done{background:#e6f2ea;border-color:#1a7f37;color:#1a7f37;cursor:default}
 .mc.bad{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 @media (max-width:520px){.mc{font-size:.78rem}.mc.term{font-size:.9rem}}
+/* 숫자 합 퍼즐 */
+.ns-lv{display:flex;flex-wrap:wrap;gap:6px}
+.ns-lv .btn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.ns-grid{display:grid;gap:4px;max-width:420px;margin-top:4px;font-variant-numeric:tabular-nums}
+.ns-grid>div{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;font-weight:700;font-size:.95rem;color:var(--muted)}
+.ns-grid>div.ok{color:#1a7f37}
+.ns-c{position:relative;aspect-ratio:1/1;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:1.45rem;font-weight:700;cursor:pointer;padding:0}
+.ns-c:hover{border-color:var(--accent)}
+.ns-c.x{color:#b9c6cf;background:#eef3f6;text-decoration:line-through}
+.ns-c.o{box-shadow:inset 0 0 0 3px #1f5fbf;border-radius:50%}
+.ns-grid.won .ns-c.o{box-shadow:inset 0 0 0 3px #1a7f37}
+.ns-grid.won .ns-c{cursor:default}
+.ns-mode{display:flex;gap:6px;margin:12px 0 0}
+.ns-mode .btn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+#ns-msg{min-height:1.6em;margin:12px 0 4px;font-weight:600}
+#ns-msg.win{color:#1a7f37}#ns-msg.lose{color:var(--accent)}
+@media (max-width:520px){.ns-lv .btn,.ns-mode .btn,#ns-new{padding:8px 11px;font-size:.9rem}.ns-c{font-size:1.15rem}.ns-grid>div{font-size:.82rem}}
 /* 바이오리듬 */
 .bio-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px}
 .bio-form label,.bio-f{display:grid;align-content:start;gap:4px;font-size:.9rem;color:var(--muted)}
@@ -129,9 +146,10 @@ td.res{font-weight:700}
 <main class="page">
   <a class="back" href="index.html">← Coastal Engineer’s Desk</a>
   <h1>쉼터</h1>
-  <p class="en">Lounge · 바이오리듬 · 숫자야구 · 용어 짝맞추기 · 정보</p>
+  <p class="en">Lounge · 바이오리듬 · 숫자 합 퍼즐 · 숫자야구 · 용어 짝맞추기 · 정보</p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t3" aria-controls="game3" aria-selected="true">바이오리듬</button>
+    <button class="tab" role="tab" id="t5" aria-controls="game5" aria-selected="false">숫자 합 퍼즐</button>
     <button class="tab" role="tab" id="t1" aria-controls="game1" aria-selected="false">숫자야구</button>
     <button class="tab" role="tab" id="t2" aria-controls="game2" aria-selected="false">용어 짝맞추기</button>
     <button class="tab" role="tab" id="t4" aria-controls="game4" aria-selected="false">정보</button>
@@ -161,6 +179,14 @@ td.res{font-weight:700}
     </div>
     <div class="bio-next"><h2>다가오는 위험일</h2><ul id="bio-crit"></ul></div>
     <p class="bio-note">위험일은 리듬이 0을 지나는 날입니다. 바이오리듬은 과학적 근거가 확인되지 않았으니 재미로만 참고하세요.</p>
+  </section>
+  <section class="game" id="game5" role="tabpanel" aria-labelledby="t5" hidden>
+    <p class="rule">줄 끝과 칸 위에 적힌 수는 그 줄에 남길 숫자들의 합입니다. 필요 없는 숫자를 지워서 모든 가로·세로 줄의 합을 맞추세요. <b>지우기</b> 모드로 누르면 숫자가 지워지고, <b>표시</b> 모드로 누르면 남길 숫자에 동그라미를 칩니다. 같은 칸을 다시 누르면 되돌립니다.</p>
+    <div class="row"><div class="ns-lv" id="ns-lv"><button class="btn" type="button" data-n="4" aria-pressed="false">쉬움 4×4</button><button class="btn" type="button" data-n="5" aria-pressed="true">보통 5×5</button><button class="btn" type="button" data-n="6" aria-pressed="false">어려움 6×6</button></div><button class="btn main" type="button" id="ns-new">새 퍼즐</button></div>
+    <div class="ns-mode" role="group" aria-label="누르기 모드"><button class="btn" type="button" id="ns-mx" aria-pressed="true">✕ 지우기</button><button class="btn" type="button" id="ns-mo" aria-pressed="false">○ 표시</button></div>
+    <p id="ns-msg" role="status" aria-live="polite"></p>
+    <div class="stat"><span>시간 <b id="ns-time">0</b>초</span><span>최고 기록 <b id="ns-best">-</b></span></div>
+    <div class="ns-grid" id="ns-grid"></div>
   </section>
   <section class="game" id="game1" role="tabpanel" aria-labelledby="t1" hidden>
     <p class="rule">컴퓨터가 정한 서로 다른 숫자 3개를 10번 안에 맞혀 보세요. 숫자와 자리가 모두 맞으면 스트라이크(S), 숫자만 맞고 자리가 다르면 볼(B)입니다. 하나도 없으면 아웃입니다.</p>
@@ -310,6 +336,73 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
     }
   }
   $("m-again").addEventListener("click", start);
+  start();
+})();
+</script>
+<script>
+/* 숫자 합 퍼즐 */
+(() => {
+  const $ = id => document.getElementById(id);
+  let n = 5, num, keep, st, mode = "x", t0, timer, won;
+  const key = () => "numsum-best-" + n;
+  const best = () => { try { return parseInt(localStorage.getItem(key())) || 0; } catch (e) { return 0; } };
+  const showBest = () => { const b = best(); $("ns-best").textContent = b ? b + "초" : "-"; };
+  const msg = (t, c) => { $("ns-msg").textContent = t; $("ns-msg").className = c || ""; };
+  const rnd = k => Math.floor(Math.random() * k);
+  function make() {
+    num = []; keep = [];
+    for (let r = 0; r < n; r++) { num.push([]); keep.push([]); for (let c = 0; c < n; c++) { num[r].push(1 + rnd(9)); keep[r].push(Math.random() < .5); } }
+    for (let i = 0; i < n; i++) {
+      if (!keep[i].some(Boolean)) keep[i][rnd(n)] = true;
+      if (!keep.some(row => row[i])) keep[rnd(n)][i] = true;
+      if (keep[i].every(Boolean)) keep[i][rnd(n)] = false;
+    }
+    for (let c = 0; c < n; c++) if (!keep.some(row => row[c])) keep[rnd(n)][c] = true;
+  }
+  const rowT = r => num[r].reduce((s, v, c) => s + (keep[r][c] ? v : 0), 0);
+  const colT = c => num.reduce((s, row, r) => s + (keep[r][c] ? row[c] : 0), 0);
+  const rowS = r => num[r].reduce((s, v, c) => s + (st[r][c] !== "x" ? v : 0), 0);
+  const colS = c => num.reduce((s, row, r) => s + (st[r][c] !== "x" ? row[c] : 0), 0);
+  function draw() {
+    const g = $("ns-grid"); g.style.gridTemplateColumns = "repeat(" + (n + 1) + ",1fr)";
+    let h = "<div></div>";
+    for (let c = 0; c < n; c++) h += '<div class="' + (colS(c) === colT(c) ? "ok" : "") + '">' + colT(c) + "</div>";
+    for (let r = 0; r < n; r++) {
+      h += '<div class="' + (rowS(r) === rowT(r) ? "ok" : "") + '">' + rowT(r) + "</div>";
+      for (let c = 0; c < n; c++) h += '<button type="button" class="ns-c ' + st[r][c] + '" data-r="' + r + '" data-c="' + c + '" aria-label="' + (r + 1) + "행 " + (c + 1) + "열 " + num[r][c] + (st[r][c] === "x" ? " 지움" : st[r][c] === "o" ? " 표시" : "") + '">' + num[r][c] + "</button>";
+    }
+    g.innerHTML = h; g.classList.toggle("won", won);
+  }
+  function start() {
+    make(); st = num.map(row => row.map(() => "")); won = false; t0 = 0; clearInterval(timer);
+    $("ns-time").textContent = 0; showBest(); msg("필요 없는 숫자를 지워 보세요."); draw();
+  }
+  function check() {
+    for (let i = 0; i < n; i++) if (rowS(i) !== rowT(i) || colS(i) !== colT(i)) return;
+    won = true; clearInterval(timer);
+    const sec = Math.max(1, Math.round((Date.now() - t0) / 1000));
+    $("ns-time").textContent = sec;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (st[r][c] !== "x") st[r][c] = "o";
+    msg(sec + "초 만에 풀었습니다!", "win");
+    try { const o = best(); if (!o || sec < o) localStorage.setItem(key(), sec); } catch (e) {}
+    showBest();
+  }
+  $("ns-grid").addEventListener("click", e => {
+    const b = e.target.closest(".ns-c"); if (!b || won) return;
+    const r = +b.dataset.r, c = +b.dataset.c;
+    if (!t0) { t0 = Date.now(); timer = setInterval(() => { $("ns-time").textContent = Math.floor((Date.now() - t0) / 1000); }, 250); }
+    st[r][c] = st[r][c] === mode ? "" : mode; msg("");
+    check(); draw();
+  });
+  const setMode = m => { mode = m; $("ns-mx").setAttribute("aria-pressed", m === "x"); $("ns-mo").setAttribute("aria-pressed", m === "o"); };
+  $("ns-mx").addEventListener("click", () => setMode("x"));
+  $("ns-mo").addEventListener("click", () => setMode("o"));
+  $("ns-lv").addEventListener("click", e => {
+    const b = e.target.closest("[data-n]"); if (!b) return;
+    n = +b.dataset.n; $("ns-lv").querySelectorAll("[data-n]").forEach(o => o.setAttribute("aria-pressed", o === b));
+    start();
+  });
+  $("ns-new").addEventListener("click", start);
   start();
 })();
 </script>
