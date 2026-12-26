@@ -22,7 +22,7 @@ th,td{border:1px solid var(--line);padding:6px 12px;text-align:center}
 th{background:#e3ebf0;font-weight:600;font-size:.9rem}
 td.res{font-weight:700}
 .tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;padding-top:1px;border-bottom:2px solid var(--ink);max-width:620px}
-.tab{border:1px solid var(--ink);border-bottom:0;background:var(--panel);color:var(--muted);padding:10px 18px;font:inherit;cursor:pointer;margin:-1px -1px 0 0}
+.tab{border:1px solid var(--ink);border-bottom:0;background:var(--panel);color:var(--muted);padding:10px 15px;font:inherit;cursor:pointer;margin:-1px -1px 0 0}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--panel)}
 .tab:hover:not([aria-selected="true"]){color:var(--accent)}
 .game[hidden]{display:none}
@@ -51,6 +51,34 @@ td.res{font-weight:700}
 #ns-msg{min-height:1.6em;margin:12px 0 4px;font-weight:600}
 #ns-msg.win{color:#1a7f37}#ns-msg.lose{color:var(--accent)}
 @media (max-width:520px){.ns-lv .btn,.ns-mode .btn,#ns-new{padding:8px 11px;font-size:.9rem}.ns-c{font-size:1.15rem}.ns-grid>div{font-size:.82rem}}
+/* MBTI 검사 */
+.mb-bar{height:8px;border:1px solid var(--ink);background:#fff;margin:0 0 18px}
+.mb-bar i{display:block;height:100%;width:0;background:var(--ink)}
+#mb-q{margin:0 0 14px;font-size:1.25rem;line-height:1.4;word-break:keep-all;min-height:2.8em}
+.mb-opts{display:grid;gap:10px;margin-bottom:16px}
+.mb-o{min-height:64px;padding:12px 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:1.05rem;text-align:left;word-break:keep-all;cursor:pointer}
+.mb-o[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+@media (hover:hover){.mb-o:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}}
+#mb-prev:disabled{visibility:hidden}
+#mb-res:focus{outline:0}
+.mb-type{margin:0;font-size:2.8rem;line-height:1.1;letter-spacing:.04em}
+.mb-nick{margin:4px 0 14px;font-size:1.2rem;font-weight:700;color:var(--accent)}
+#mb-res p{word-break:keep-all}
+#mb-res h3{margin:18px 0 4px;font-size:1rem}
+.mb-ax{display:grid;grid-template-columns:7em 1fr 7em;gap:10px;align-items:center;margin:8px 0;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb-ax span:last-child{text-align:right}
+.mb-ax .on{color:var(--ink);font-weight:700}
+.mb-ax div{display:flex;height:12px;border:1px solid var(--ink);background:#fff}
+.mb-ax i{background:var(--ink)}
+.mb-ax i.r{margin-left:auto}
+.mb-all{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mb-all button{padding:10px 4px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.mb-all small{display:block;font-weight:400;font-size:.78rem;color:var(--muted);word-break:keep-all}
+.mb-all button[aria-pressed="true"],.mb-all button[aria-pressed="true"] small{background:var(--ink);color:var(--panel)}
+@media (hover:hover){.mb-all button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}}
+.mb-h{margin:30px 0 10px;font-size:1.05rem}
+#game6 [hidden]{display:none}
+@media (max-width:520px){.mb-ax{grid-template-columns:7em 1fr 7em;gap:4px;font-size:.82rem}.mb-all small{font-size:.7rem}}
 /* 바이오리듬 */
 .bio-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px}
 .bio-form label,.bio-f{display:grid;align-content:start;gap:4px;font-size:.9rem;color:var(--muted)}
@@ -146,9 +174,10 @@ td.res{font-weight:700}
 <main class="page">
   <a class="back" href="index.html">← Coastal Engineer’s Desk</a>
   <h1>쉼터</h1>
-  <p class="en">Lounge · 바이오리듬 · 숫자 합 퍼즐 · 숫자야구 · 용어 짝맞추기 · 정보</p>
+  <p class="en">Lounge · 바이오리듬 · MBTI · 숫자 합 퍼즐 · 숫자야구 · 용어 짝맞추기 · 정보</p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t3" aria-controls="game3" aria-selected="true">바이오리듬</button>
+    <button class="tab" role="tab" id="t6" aria-controls="game6" aria-selected="false">MBTI</button>
     <button class="tab" role="tab" id="t5" aria-controls="game5" aria-selected="false">숫자 합 퍼즐</button>
     <button class="tab" role="tab" id="t1" aria-controls="game1" aria-selected="false">숫자야구</button>
     <button class="tab" role="tab" id="t2" aria-controls="game2" aria-selected="false">용어 짝맞추기</button>
@@ -179,6 +208,29 @@ td.res{font-weight:700}
     </div>
     <div class="bio-next"><h2>다가오는 위험일</h2><ul id="bio-crit"></ul></div>
     <p class="bio-note">위험일은 리듬이 0을 지나는 날입니다. 바이오리듬은 과학적 근거가 확인되지 않았으니 재미로만 참고하세요.</p>
+  </section>
+  <section class="game" id="game6" role="tabpanel" aria-labelledby="t6" hidden>
+    <p class="rule">둘 중 나와 더 가까운 쪽을 고르세요. 28문항이고 3~4분 걸립니다. 답과 결과는 저장되지 않습니다.</p>
+    <div id="mb-intro"><button class="btn main" id="mb-start" type="button">검사 시작</button></div>
+    <div id="mb-quiz" hidden>
+      <div class="stat"><span><span id="mb-no">1</span> / <span id="mb-total"></span></span></div>
+      <div class="mb-bar" aria-hidden="true"><i id="mb-fill"></i></div>
+      <h2 id="mb-q" aria-live="polite" tabindex="-1"></h2>
+      <div class="mb-opts">
+        <button class="mb-o" id="mb-a" type="button"></button>
+        <button class="mb-o" id="mb-b" type="button"></button>
+      </div>
+      <div class="row">
+        <button class="btn" id="mb-prev" type="button">이전 문항</button>
+        <button class="btn" id="mb-quit" type="button">그만하기</button>
+      </div>
+    </div>
+    <div id="mb-res" tabindex="-1" hidden></div>
+    <div id="mb-list">
+      <h2 class="mb-h">16가지 유형 보기</h2>
+      <div class="mb-all" id="mb-all"></div>
+    </div>
+    <p class="rule" style="margin-top:22px">직접 만든 문항으로 하는 간이 검사이며 공식 MBTI® 검사가 아닙니다. 재미로 봐 주세요.</p>
   </section>
   <section class="game" id="game5" role="tabpanel" aria-labelledby="t5" hidden>
     <p class="rule">줄 끝과 칸 위에 적힌 수는 그 줄에 남길 숫자들의 합입니다. 필요 없는 숫자를 지워서 모든 가로·세로 줄의 합을 맞추세요. <b>지우기</b> 모드로 누르면 숫자가 지워지고, <b>표시</b> 모드로 누르면 남길 숫자에 동그라미를 칩니다. 같은 칸을 다시 누르면 되돌립니다.</p>
@@ -337,6 +389,108 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   }
   $("m-again").addEventListener("click", start);
   start();
+})();
+</script>
+<script>
+/* MBTI 검사 */
+(() => {
+  const $ = id => document.getElementById(id);
+  const AX = [["E", "외향", "I", "내향"], ["S", "감각", "N", "직관"], ["T", "사고", "F", "감정"], ["J", "판단", "P", "인식"]];
+  /* [질문, 첫째 답, 첫째 답의 지표, 둘째 답, 둘째 답의 지표] - 지표마다 7문항(홀수)이라 동점이 없음 */
+  const Q = [
+    ["긴 한 주가 끝난 금요일 저녁, 더 끌리는 쪽은?", "사람들과 만나 떠들며 푼다", "E", "집에서 혼자 조용히 쉰다", "I"],
+    ["새 일을 맡았을 때 먼저 찾는 것은?", "비슷한 일을 한 사례와 자료", "S", "이 일로 만들 수 있는 새로운 그림", "N"],
+    ["친구가 고민을 털어놓으면 먼저 나오는 말은?", "\"많이 힘들었겠다\"", "F", "\"그럼 이렇게 해 보는 건 어때?\"", "T"],
+    ["여행을 떠나기 전 나는?", "날짜별 일정과 예약을 정리해 둔다", "J", "숙소만 잡고 나머지는 가서 정한다", "P"],
+    ["처음 보는 사람이 많은 모임에서 나는?", "누가 말을 걸어 줄 때까지 지켜본다", "I", "먼저 다가가 말을 건다", "E"],
+    ["설명을 들을 때 더 편한 방식은?", "전체 개념과 방향부터 듣기", "N", "구체적인 예와 순서부터 듣기", "S"],
+    ["의견이 갈릴 때 더 중요한 것은?", "무엇이 맞는지 따져 보는 것", "T", "모두가 받아들일 수 있는 것", "F"],
+    ["마감이 있는 일은?", "마감이 가까워질수록 집중이 잘 된다", "P", "미리 나눠서 해 두어야 마음이 편하다", "J"],
+    ["생각을 정리하는 방법은?", "누군가와 이야기하면서 정리한다", "E", "혼자 충분히 생각한 뒤 말한다", "I"],
+    ["영화를 보고 나서 더 많이 하는 이야기는?", "장면, 연기, 줄거리", "S", "숨은 의미와 그 뒤의 이야기", "N"],
+    ["내가 들었을 때 더 기분 좋은 칭찬은?", "\"당신 덕분에 분위기가 따뜻해요\"", "F", "\"판단이 정확하시네요\"", "T"],
+    ["갑자기 약속이 취소되면?", "세워 둔 계획이 틀어져 아쉽다", "J", "뭘 할지 새로 고를 수 있어 괜찮다", "P"],
+    ["전화가 울릴 때 나는?", "문자로 주면 좋겠다고 생각한다", "I", "바로 받아 이야기하는 게 편하다", "E"],
+    ["멍하니 있을 때 떠오르는 것은?", "만약에 이렇다면 하는 상상", "N", "오늘 있었던 일이나 할 일", "S"],
+    ["동료의 결과물에 잘못이 있으면?", "잘못된 부분을 분명하게 짚어 준다", "T", "기분이 상하지 않게 돌려서 말한다", "F"],
+    ["내 책상이나 컴퓨터 폴더는?", "어질러져 있어도 어디 있는지 안다", "P", "정해 둔 자리에 정리되어 있다", "J"],
+    ["단체 활동을 마친 뒤 나는?", "기운이 나서 더 놀고 싶다", "E", "즐거웠어도 혼자 쉴 시간이 필요하다", "I"],
+    ["더 믿음이 가는 것은?", "직접 겪고 확인한 사실", "S", "딱 떠오르는 느낌과 가능성", "N"],
+    ["결정을 내린 뒤 더 신경 쓰이는 것은?", "그 결정으로 서운해할 사람", "F", "그 결정의 근거가 충분했는지", "T"],
+    ["쉬는 날 아침 나는?", "오늘 할 일을 머릿속에 정해 둔다", "J", "그때그때 마음 가는 대로 한다", "P"],
+    ["친구 관계는 어느 쪽에 가까운가요?", "몇 명과 깊게 지낸다", "I", "여러 사람과 두루 지낸다", "E"],
+    ["요리를 한다면?", "떠오르는 대로 재료를 바꿔 본다", "N", "레시피의 분량과 순서를 따른다", "S"],
+    ["더 듣기 싫은 말은?", "\"그건 말이 안 돼요\"", "T", "\"너무 차가운 사람 같아요\"", "F"],
+    ["물건을 살 때 나는?", "더 좋은 게 있을까 계속 열어 둔다", "P", "살 것을 정하고 바로 끝낸다", "J"],
+    ["회의에서 나는?", "떠오르면 바로 말하는 편이다", "E", "정리가 된 뒤에 말하는 편이다", "I"],
+    ["길을 알려 줄 때 나는?", "\"200m 가서 약국에서 우회전\"처럼 말한다", "S", "\"저쪽 시장 방향으로 쭉\"처럼 말한다", "N"],
+    ["규칙에 예외를 부탁받으면?", "그 사람의 사정을 먼저 살핀다", "F", "모두에게 같은 기준인지 먼저 따진다", "T"],
+    ["일을 할 때 더 편한 상태는?", "결론이 나고 마무리된 상태", "J", "아직 바꿀 수 있게 열려 있는 상태", "P"]
+  ];
+  /* 유형: [별명, 설명, 강점, 살필 점, 일할 때] */
+  const TYPES = {
+    ISTJ: ["믿음직한 관리자", "맡은 일은 끝까지 해내는 사람입니다. 사실과 절차를 중시하고, 한 말은 지킵니다.", "꼼꼼하고 책임감이 강하다", "갑작스러운 변화에 부담을 느끼기 쉽다", "기준과 자료가 분명할 때 가장 정확하게 일한다"],
+    ISFJ: ["다정한 지킴이", "주변 사람에게 필요한 것을 조용히 챙깁니다. 작은 부분까지 기억하는 세심함이 있습니다.", "배려가 깊고 성실하다", "부탁을 거절하지 못해 혼자 떠안기 쉽다", "뒤에서 팀이 잘 돌아가도록 빈틈을 메운다"],
+    INFJ: ["조용한 통찰가", "사람과 일의 숨은 의미를 읽어 냅니다. 겉은 차분하지만 속에는 뚜렷한 신념이 있습니다.", "깊이 이해하고 멀리 내다본다", "기대가 높아 스스로 지치기 쉽다", "일의 목적에 공감할 때 큰 힘을 낸다"],
+    INTJ: ["큰 그림의 전략가", "목표를 세우고 그곳까지 가는 길을 설계합니다. 비효율을 보면 고치고 싶어 합니다.", "독립적이고 계획이 치밀하다", "설명을 줄여 차갑게 보일 수 있다", "복잡한 문제를 구조로 정리할 때 빛난다"],
+    ISTP: ["침착한 해결사", "말보다 손이 먼저 움직입니다. 원리를 파악해 문제를 간단하게 풀어냅니다.", "위급할 때 침착하고 실용적이다", "속마음을 말하지 않아 오해를 사기 쉽다", "현장에서 직접 다루며 배울 때 빠르다"],
+    ISFP: ["따뜻한 감상가", "지금 이 순간의 아름다움을 잘 느낍니다. 조용하고 유연하며 남에게 강요하지 않습니다.", "감각이 섬세하고 너그럽다", "갈등을 피하려다 할 말을 놓치기 쉽다", "자율이 있는 편안한 분위기에서 잘한다"],
+    INFP: ["마음 깊은 이상가", "자신만의 가치와 상상의 세계가 있습니다. 진심이 통하는 관계를 소중히 여깁니다.", "공감력과 상상력이 풍부하다", "현실적인 마무리를 미루기 쉽다", "의미 있는 일이라고 느낄 때 몰입한다"],
+    INTP: ["호기심 많은 분석가", "'왜 그럴까'를 끝까지 파고듭니다. 생각하는 과정 자체를 즐깁니다.", "논리적이고 편견 없이 생각한다", "생각이 길어져 실행이 늦어지기 쉽다", "정답이 없는 문제를 맡을 때 즐겁다"],
+    ESTP: ["거침없는 행동가", "일단 부딪쳐 보고 답을 찾습니다. 상황을 읽는 눈이 빠르고 순발력이 좋습니다.", "대담하고 현실 감각이 뛰어나다", "길게 보는 계획에 싫증을 내기 쉽다", "바로 결과가 보이는 일에서 활약한다"],
+    ESFP: ["분위기 메이커", "있는 것만으로 자리가 밝아집니다. 사람을 좋아하고 지금을 즐길 줄 압니다.", "친근하고 적응이 빠르다", "하기 싫은 일을 뒤로 미루기 쉽다", "사람들과 함께 움직이는 일에 강하다"],
+    ENFP: ["반짝이는 아이디어꾼", "새로운 사람과 가능성에 가슴이 뜁니다. 열정으로 주변까지 움직입니다.", "창의적이고 사람의 장점을 잘 본다", "여러 일을 벌여 마무리가 흐려지기 쉽다", "새 일을 시작하고 분위기를 띄울 때 빛난다"],
+    ENTP: ["재치 있는 도전자", "당연한 것에 질문을 던집니다. 토론을 즐기고 색다른 해법을 잘 찾습니다.", "두뇌 회전이 빠르고 유연하다", "논쟁으로 상대를 지치게 할 수 있다", "틀을 깨는 새로운 방법이 필요할 때 강하다"],
+    ESTJ: ["추진력 있는 책임자", "할 일을 정하고 사람을 모아 끝냅니다. 원칙과 약속을 분명히 합니다.", "결단이 빠르고 조직적이다", "다른 방식을 답답해하기 쉽다", "일정과 역할을 정리해 일을 완수한다"],
+    ESFJ: ["정 많은 살림꾼", "모두가 잘 어울리도록 살핍니다. 약속과 예의를 소중히 하고 도움을 아끼지 않습니다.", "협조적이고 사람을 잘 챙긴다", "남의 평가에 마음이 흔들리기 쉽다", "팀의 화합이 필요한 자리에서 힘이 된다"],
+    ENFJ: ["함께 이끄는 길잡이", "사람들의 가능성을 보고 북돋웁니다. 말로 마음을 움직이는 힘이 있습니다.", "공감하며 이끄는 힘이 있다", "남을 돌보다 자신을 놓치기 쉽다", "사람을 키우고 뜻을 모으는 일에 어울린다"],
+    ENTJ: ["목표를 향한 지휘관", "큰 목표를 세우고 앞장서 나아갑니다. 어려운 결정도 피하지 않습니다.", "통솔력이 있고 목표가 분명하다", "속도를 내다 주변의 마음을 놓치기 쉽다", "방향을 정하고 사람과 자원을 움직인다"]
+  };
+  let i = 0, ans = [], last = 0;
+  const view = v => {
+    $("mb-intro").hidden = v !== "intro"; $("mb-quiz").hidden = v !== "quiz";
+    $("mb-res").hidden = v !== "res"; $("mb-list").hidden = v === "quiz";
+  };
+  const mark = t => $("mb-all").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+  function ask() {
+    const q = Q[i];
+    $("mb-no").textContent = i + 1; $("mb-fill").style.width = i / Q.length * 100 + "%";
+    $("mb-q").textContent = q[0]; $("mb-a").textContent = q[1]; $("mb-b").textContent = q[3];
+    $("mb-a").setAttribute("aria-pressed", ans[i] === q[2]); $("mb-b").setAttribute("aria-pressed", ans[i] === q[4]);
+    $("mb-prev").disabled = !i;
+  }
+  function start() { i = 0; ans = []; view("quiz"); ask(); $("mb-q").focus({ preventScroll: true }); }
+  function pick(k) {
+    if (Date.now() - last < 250) return; /* 두 번 눌림 방지 */
+    last = Date.now(); ans[i] = Q[i][k];
+    if (++i < Q.length) ask(); else finish();
+  }
+  function show(t, axes) {
+    const d = TYPES[t];
+    $("mb-res").innerHTML = '<h2 class="mb-type">' + t + '</h2><p class="mb-nick">' + d[0] + "</p>" + (axes || "") + "<p>" + d[1] + "</p>" +
+      "<h3>강점</h3><p style=\"margin:0\">" + d[2] + "</p><h3>살필 점</h3><p style=\"margin:0\">" + d[3] + "</p><h3>일할 때</h3><p style=\"margin:0\">" + d[4] + "</p>" +
+      '<div class="row" style="margin-top:20px"><button class="btn main" id="mb-again" type="button">' + (axes ? "다시 검사하기" : "검사 시작") + "</button></div>";
+    $("mb-again").addEventListener("click", start);
+    view("res"); mark(t);
+    $("mb-res").focus({ preventScroll: true }); $("mb-res").scrollIntoView({ block: "nearest" });
+  }
+  function finish() {
+    let t = "", h = "";
+    AX.forEach(([a, an, b, bn]) => {
+      const x = ans.filter(v => v === a).length, y = ans.filter(v => v === b).length, p = Math.round(x / (x + y) * 100), left = x > y;
+      t += left ? a : b;
+      h += '<div class="mb-ax"><span class="' + (left ? "on" : "") + '">' + a + " " + an + " " + p + '%</span><div aria-hidden="true"><i class="' + (left ? "" : "r") + '" style="width:' + (left ? p : 100 - p) + '%"></i></div><span class="' + (left ? "" : "on") + '">' + (100 - p) + "% " + bn + " " + b + "</span></div>";
+    });
+    show(t, h);
+  }
+  $("mb-total").textContent = Q.length;
+  $("mb-all").innerHTML = Object.keys(TYPES).map(t => '<button type="button" aria-pressed="false" data-t="' + t + '">' + t + "<small>" + TYPES[t][0] + "</small></button>").join("");
+  $("mb-all").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) show(b.dataset.t); });
+  $("mb-start").addEventListener("click", start);
+  $("mb-a").addEventListener("click", () => pick(2));
+  $("mb-b").addEventListener("click", () => pick(4));
+  $("mb-prev").addEventListener("click", () => { if (i) { i--; ask(); } });
+  $("mb-quit").addEventListener("click", () => { view("intro"); mark(""); });
 })();
 </script>
 <script>
